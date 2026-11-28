@@ -1,0 +1,13 @@
+1. / = root of file system
+2. ls = list storage
+3. ls -l =  long list of current folder
+4. ls -l [directory location] = Gives long list of that directory 
+5. pwd = print workig directory
+6. touch [filename.extension]= Create a file
+	touch -m/a = -m updates modification time, -a updates access time
+7. cat [filename] = "Concatenate" - Joins multiple files & output as one cont. stream
+8. cp [/current_directory/filename] [/destination_directory/new_file_name] = Copy a file
+	cp -r [/current_directory_location/] [/new_directory_location/] = copy a directory/folder | -r = recursive
+9. mv [/current_directory_location_or_filename] [/destination_directory_location_or_new_file_name] = move a file/folder, recursive is not required
+        mv [/current_directory_location_or_filename] [/new_directory_location_or_filename] = rename a file
+10. stat [filename_or_directory] = Gives all stats including modification, born, access time etc.
