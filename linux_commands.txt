@@ -1,9 +1,10 @@
 1. / // root of file system
 2. ls // list storage
+	ls -a // list all files include hidden files begins with "."
 3. ls -l // long list of current folder
 4. ls -l [directory location] = Gives long list of that directory 
 5. pwd // print workig directory
-6. touch [filename.extension] // Create a file
+6. touch [file.extension] // Create a file
 	touch -m/a // -m updates modification time, -a updates access time
 7. cat [filename] // "Concatenate" - Joins multiple files & output as one cont. stream
 8. cp [/current_directory/filename] [/destination_directory/new_file_name] // Copy a file
@@ -11,6 +12,9 @@
 9. mv [/current_directory_or_filename] [destination_directory_or_new_file_name] = move a file/folder, recursive is not required
         mv [/current_directory_location_or_filename] [destination_directory_or_filename] = rename a file
 	mv *.[extension] [] // will move every file with that extension to the destination directory
+	mv [file.ext] .. // Moves target file 1 level above
+	mv [../file.ext] [dest_direct] // move file.ext which is 1 lvl above to dest directory
+	mv [../file.ext] [.] // move file which is currently 1 lvl above (..) to the current directory (.)
 10. stat [filename_or_directory] // Gives all stats including modification, born, access time etc.
 
 >> drwxrwxr-x // d= directory | rwx=owner has read, write and execute permission | rwx = Group has read, write and execute permission | r-x = everyone has read, execute permission, but no write permission
