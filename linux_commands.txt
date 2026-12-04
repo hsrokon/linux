@@ -1,4 +1,4 @@
-\1. / // root of file system
+1. / // root of file system
 2. ls // list storage
 	ls -a // list all files include hidden files begins with "."
 3. ls -l // long list of current folder
@@ -27,7 +27,7 @@
 13. alias // Gives you all alias list
 	alias [alias_name] // Gives the alias details as output
 	unalias [alias_name] // Removes that particular alias for current session until u source .bashrc again
-14. source .bashrc // updates bashrc	
+14. source .bashrc // updating current session by resourcing bashrc, applicable if any changes made on .bashrc
 15. history // gives command list ran previously
 	history -c // Clears command history
 	ctrl+r // Searches in history
