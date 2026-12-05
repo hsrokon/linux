@@ -33,3 +33,15 @@
 	ctrl+r // Searches in history
 	history [number] // Gives last "number" commands that was run
 16. !! // Repeats last command
+
+>> nano [script_name].sh
+>> #!/bin/bash // 1st line of a bash script to tell who is going to interpret this
+>> [commands...]
+>> ./[script_name].sh // runs the script
+
+17. chmod +x [file.ext] //giving execution permission to all
+	chmod -x [file.ext] // Removing execution permission for all
+	chmod u+x [file.ext] // user/owner gets execution permission
+	chmod a+x [file.ext] // all (a) gets execution permission
+	// similary "g+x" for group, "o+x" for others
+18.
