@@ -44,4 +44,5 @@
 	chmod u+x [file.ext] // user/owner gets execution permission
 	chmod a+x [file.ext] // all (a) gets execution permission
 	// similary "g+x" for group, "o+x" for others
-18.
+18. free // gives you details of RAM used and availability
+	free -m // gives RAM details in Megabytes
