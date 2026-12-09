@@ -46,3 +46,8 @@
 	// similary "g+x" for group, "o+x" for others
 18. free // gives you details of RAM used and availability
 	free -m // gives RAM details in Megabytes
+19. df // gives disk free details
+	df -m // gives sizes in mega bytes format
+	df -h // gives sizes in human readable format
+	df -i // gives inodes details - inodes are file/directory metadata slots - each file/folder has one slot/info card (eq. 256 bytes), pre-reserved record in filesystem index = one inode
+20.  
