@@ -51,3 +51,13 @@
 	df -h // gives sizes in human readable format
 	df -i // gives inodes details - inodes are file/directory metadata slots - each file/folder has one slot/info card (eq. 256 bytes), pre-reserved record in filesystem index = one inode
 20. htop // installed htop - gives cpu, ram, running task etc  details 
+
+>> Added github CLI
+gh auth login
+- git init -b main // Initializes local Git repository and sets initial branch to main
+- git add .
+- git commit -m ".."
+- gh repo create --source=. --public --push // creates a repository on GitHub,  "--source=." current folder as local repo source and sets the local folder name as default folder name unless specified
+gh auth status // Shows authentication status/details
+git remote -v // gives fetch and push url of remote git
+git status // shows current status of the repo and if any changes happened
