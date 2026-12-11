@@ -51,6 +51,8 @@
 	df -h // gives sizes in human readable format
 	df -i // gives inodes details - inodes are file/directory metadata slots - each file/folder has one slot/info card (eq. 256 bytes), pre-reserved record in filesystem index = one inode
 20. htop // installed htop - gives cpu, ram, running task etc  details 
+	Task: 150, 868 thr, 183 kthr; 2 running	 // 2 running = 2 threads out 12 threads(if it is a 12 threads processor)
+	// 150 total task loaded in memory (148/149 not running, mostly sleeping); 868 user-space threads & 183 kernel threads exists, 2 thread active executing instructions(either 2 task or 2 threads of 1 task)
 
 >> Added github CLI
 gh auth login
@@ -61,3 +63,8 @@ gh auth login
 gh auth status // Shows authentication status/details
 git remote -v // gives fetch and push url of remote git
 git status // shows current status of the repo and if any changes happened
+
+21. uptime // gives current time, uptime, logged-in user, load average(average runnable + I/O waiting demand over the last 1, 5, and 15 minutes)
+	12:09:59 up  2:26, 1 user, load average: 0.08, 0.17, 0.26 
+	// on a 12-thread cpu, 0.08 means total demand averaged ~8% of a one threads capacity, in the last minute, system is nearly idle
+	// a value of 12 will mean full 12-thread capacity is utilized, over 12 means tasks are queuing up (CPU/I-O is is overloaded)
