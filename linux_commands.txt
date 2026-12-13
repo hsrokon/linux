@@ -1,6 +1,7 @@
 1. / // root of file system
 2. ls // list storage
 	ls -a // list all files include hidden files begins with "."
+	ls -t | head -5 // lists files by time(newest first), then passes that text stream to heads input, head prints first 5 lines from that stream
 3. ls -l // long list of current folder
 4. ls -l [directory location] = Gives long list of that directory 
 5. pwd // print workig directory
@@ -9,6 +10,7 @@
 7. cat [filename] // "Concatenate" - Joins multiple files & output as one cont. stream
 8. cp [/current_directory/filename] [/destination_directory/new_file_name] // Copy a file
 	cp -r [/current_directory] [destination_directory] // copy a directory/folder | -r = recursive
+	cp [/current_directory] $(ls -t | head -5) [/destination_directory] // list items by time(newest first), & send this text stream directly to heads input, prints only first 5 lines from that stream, & cp copies that first 5 files to destination directory
 9. mv [/current_directory_or_filename] [destination_directory_or_new_file_name] = move a file/folder, recursive is not required
         mv [/current_directory_location_or_filename] [destination_directory_or_filename] = rename a file
 	mv *.[extension] [] // will move every file with that extension to the destination directory
@@ -68,3 +70,6 @@ git status // shows current status of the repo and if any changes happened
 	12:09:59 up  2:26, 1 user, load average: 0.08, 0.17, 0.26 
 	// on a 12-thread cpu, 0.08 means total demand averaged ~8% of a one threads capacity, in the last minute, system is nearly idle
 	// a value of 12 will mean full 12-thread capacity is utilized, over 12 means tasks are queuing up (CPU/I-O is is overloaded)
+22. rm [filename] // deletes files permanently
+	rm -r [folder_name] // Deletes folder permanently
+	rm $(ls -t | head -5) // Deletes the newest 5 files permenently
