@@ -10,7 +10,7 @@
 7. cat [filename] // "Concatenate" - Joins multiple files & output as one cont. stream
 8. cp [/current_directory/filename] [/destination_directory/new_file_name] // Copy a file
 	cp -r [/current_directory] [destination_directory] // copy a directory/folder | -r = recursive
-	cp [/current_directory] $(ls -t | head -5) [/destination_directory] // list items by time(newest first), & send this text stream directly to heads input, prints only first 5 lines from that stream, & cp copies that first 5 files to destination directory
+	cp $(ls -t | head -5) [/destination_directory] // list items by time(newest first), & send this text stream directly to heads input, prints only first 5 lines from that stream, & cp copies that first 5 files to destination directory, ---will not work if file name has space
 9. mv [/current_directory_or_filename] [destination_directory_or_new_file_name] = move a file/folder, recursive is not required
         mv [/current_directory_location_or_filename] [destination_directory_or_filename] = rename a file
 	mv *.[extension] [] // will move every file with that extension to the destination directory
@@ -73,3 +73,7 @@ git status // shows current status of the repo and if any changes happened
 22. rm [filename] // deletes files permanently
 	rm -r [folder_name] // Deletes folder permanently
 	rm $(ls -t | head -5) // Deletes the newest 5 files permenently
+23. apt search [what_u_want_to_search] // Searches file to the repositories if available
+24. systemctl status [service_name] // Shows status of the service, is it enabled, and is it enabled by default when you power on the computer, and the active status, wheather is it currenly actively running or not
+25. sudo systemctl disable [service_name] // To disable it on the next session after rebooting the computer, not on the current session
+26. sudo systemctl stop [service_name] // To stop it, and the active status will be inactive/dead, it will stop running on the current session.
