@@ -75,5 +75,32 @@ git status // shows current status of the repo and if any changes happened
 	rm $(ls -t | head -5) // Deletes the newest 5 files permenently
 23. apt search [what_u_want_to_search] // Searches file to the repositories if available
 24. systemctl status [service_name] // Shows status of the service, is it enabled, and is it enabled by default when you power on the computer, and the active status, wheather is it currenly actively running or not
-25. sudo systemctl disable [service_name] // To disable it on the next session after rebooting the computer, not on the current session
-26. sudo systemctl stop [service_name] // To stop it, and the active status will be inactive/dead, it will stop running on the current session.
+	sudo systemctl disable [service_name] // To disable it on the next session after rebooting the computer, not on the current session
+	sudo systemctl stop [service_name] // To stop it, and the active status will be inactive/dead, it will stop running on the current session.
+	sudo systemctl start [service_name] // Starts service on current session, and service becomes active instantly
+	sudo systemctl enable [service_name] // Enables it for the next session
+	sudo systemctl restart [service_name] // To restart a service
+
+> jpeg file rotation - loseless
+jpegtran -rotate 270 -copy none -outfile output.jpeg input.jpeg
+
+> README.md file
+- # // H1 Heading
+- ## // H2 Heading
+- ### // H3 Heading
+- **Bold Text**
+- *Italic Text*
+- [Link Text](https://....)
+- ![Image Text](Folder/..png)
+- - // Bullet List
+
+> VIM shortcuts
+- i // for inserting text
+- esc // normal/read mode
+- :w + Enter // Write/Save file, normal mode
+- :wq + Enter// Write/Save and Quit, normal mode
+- :q! + Enter// Quit without saving, normal mode
+- u // undo last change, normal mode
+- dd // delete current line, normal mode
+- ctrl + shift + c // Copy, mouse select, normal/insert mode
+- ctrl + shift + v // Paste, mouse select, normal/insert mode
