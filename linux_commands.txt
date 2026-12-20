@@ -104,3 +104,5 @@ jpegtran -rotate 270 -copy none -outfile output.jpeg input.jpeg
 - dd // delete current line, normal mode
 - ctrl + shift + c // Copy, mouse select, normal/insert mode
 - ctrl + shift + v // Paste, mouse select, normal/insert mode
+
+25. cat /var/log/syslog // Gives the entire content of the systems main activity log
