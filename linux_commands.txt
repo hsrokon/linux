@@ -106,3 +106,25 @@ jpegtran -rotate 270 -copy none -outfile output.jpeg input.jpeg
 - ctrl + shift + v // Paste, mouse select, normal/insert mode
 
 25. cat /var/log/syslog // Gives the entire content of the systems main activity log
+	tail -f /var/log/syslog // To watch live system logs
+
+> cron = chronos = time
+	crontab = timetable // Cron table, lists the schedule and the command used to manage it
+	cronjob = a specific schedule inside crontab
+
+Crontab uses 5 time fields followed by a command:
+- minute hour day-of-month month day-of-week command
+- m h dom mon dow command
+- 0 11 * * */home/user-name/script.sh  // runs every day of week and month at 11 AM
+
+- crontab -l //lists currently saved cron jobs
+- crontab -e //Lets user edit crontab
+	//make edits propoerly
+	//Successfull crontab edit and save will give: "crontab: installing new crontab" output
+	//Syntax error/failed crontab edit will show: "... bad command ... Do you want to retry the same edit?(y/n)"
+	//Press enter after each cronjob command so that cron does not inore final line of a crontab, if that does not end with blank newline
+	//Don't forget to make the file executable, script starts with #!/bin/bash
+- journalctl -u cron // to see the cron service(cron.service) logs
+	// -u cron = --unit=cron, tells journalctl to show logs only from cron
+- journalctl -u cron -n 20 // -n 20 = --lines=20, it shows last 20 logs
+- journalctl -u cron --since "23:25" //logs the cron logs that happened after 23:25
