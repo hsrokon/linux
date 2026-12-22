@@ -128,3 +128,16 @@ Crontab uses 5 time fields followed by a command:
 	// -u cron = --unit=cron, tells journalctl to show logs only from cron
 - journalctl -u cron -n 20 // -n 20 = --lines=20, it shows last 20 logs
 - journalctl -u cron --since "23:25" //logs the cron logs that happened after 23:25
+
+26. systemd // The first program that Linux Kernel starts
+	// it launces daemons like cron, NetworkManager..
+	// if a daemon crashes, it can restart it
+	// organizes everything in units, e.g. daemon cron.service  is organized as unit, that's why journalctl uses unit, journalctl -u cron = --unit=cron
+	// collects logs such journald, which can be read with journalctl
+	// it is managed with "systemctl", ex: systemctl status cron
+27. dmesg // diagonstic/display message reads kernel's ring buffer(a fixed allocated space in RAM) where kernel writes hardware events from the first second of boot
+	// shows hardware and driver activity, ex: CPU detection, RAM check, USB drivers plug-in/disconnect errors...
+	// since it lives in memory, it captures early boot events before syslog/journald is even mounted
+	// once the ring buffer is full, new kernel msg replace older one(overwrite)
+	sudo dmesg -T // logs human readable timestamps
+	sudo dmesg -w // watch new harware events live 
