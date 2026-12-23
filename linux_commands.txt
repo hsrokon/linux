@@ -65,6 +65,8 @@ gh auth login
 gh auth status // Shows authentication status/details
 git remote -v // gives fetch and push url of remote git
 git status // shows current status of the repo and if any changes happened
+git diff -- [filename] // Gives difference between last commit and made changes afterwards
+	// line starting with "-" what was in HEAD(HEAD is the commit we are currently working on), and line starting with "+" shows our current edits(changes made later)
 
 21. uptime // gives current time, uptime, logged-in user, load average(average runnable + I/O waiting demand over the last 1, 5, and 15 minutes)
 	12:09:59 up  2:26, 1 user, load average: 0.08, 0.17, 0.26 
@@ -129,15 +131,16 @@ Crontab uses 5 time fields followed by a command:
 - journalctl -u cron -n 20 // -n 20 = --lines=20, it shows last 20 logs
 - journalctl -u cron --since "23:25" //logs the cron logs that happened after 23:25
 
-26. systemd // The first program that Linux Kernel starts
+26. systemd // The first program that Linux Kernel starts after hardware check
 	// it launces daemons like cron, NetworkManager..
 	// if a daemon crashes, it can restart it
 	// organizes everything in units, e.g. daemon cron.service  is organized as unit, that's why journalctl uses unit, journalctl -u cron = --unit=cron
 	// collects logs such journald, which can be read with journalctl
 	// it is managed with "systemctl", ex: systemctl status cron
-27. dmesg // diagonstic/display message reads kernel's ring buffer(a fixed allocated space in RAM) where kernel writes hardware events from the first second of boot
-	// shows hardware and driver activity, ex: CPU detection, RAM check, USB drivers plug-in/disconnect errors...
+27. dmesg // diagonstic/display message - it starts logging after linux kernel is loaded into RAM(after UEFI and GRUB) and kernel starts running, it reads kernel's ring buffer(a fixed allocated space in RAM) where kernel writes hardware events from the first second of Linux Kernel boot
+	// shows hardware and driver activity, ex: CPU detection, RAM check, USB drivers plug-in/disconnect errors.. once kernel finishes setting up hardware and root filesystem it launches systemd[1], here 1 is PID(Process ID) 1, so dmesg logs from the beginning of kernel before systemd starts
 	// since it lives in memory, it captures early boot events before syslog/journald is even mounted
 	// once the ring buffer is full, new kernel msg replace older one(overwrite)
 	sudo dmesg -T // logs human readable timestamps
 	sudo dmesg -w // watch new harware events live 
+	
