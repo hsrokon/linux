@@ -1,135 +1,157 @@
 1. / // root of file system
+
 2. ls // list storage
-	ls -a // list all files include hidden files begins with "."
-	ls -t | head -5 // lists files by time(newest first), then passes that text stream to heads input, head prints first 5 lines from that stream
+	- ls -a // list all files include hidden files begins with "."
+	- ls -t | head -5 // lists files by time(newest first), then passes that text stream to heads input, head prints first 5 lines from that stream
+
 3. ls -l // long list of current folder
-4. ls -l [directory location] = Gives long list of that directory 
-5. pwd // print workig directory
-6. touch [file.extension] // Create a file
-	touch -m/a // -m updates modification time, -a updates access time
-7. cat [filename] // "Concatenate" - Joins multiple files & output as one cont. stream
-8. cp [/current_directory/filename] [/destination_directory/new_file_name] // Copy a file
-	cp -r [/current_directory] [destination_directory] // copy a directory/folder | -r = recursive
-	cp $(ls -t | head -5) [/destination_directory] // list items by time(newest first), & send this text stream directly to heads input, prints only first 5 lines from that stream, & cp copies that first 5 files to destination directory, ---will not work if file name has space
-9. mv [/current_directory_or_filename] [destination_directory_or_new_file_name] = move a file/folder, recursive is not required
-        mv [/current_directory_location_or_filename] [destination_directory_or_filename] = rename a file
-	mv *.[extension] [] // will move every file with that extension to the destination directory
-	mv [file.ext] .. // Moves target file 1 level above
-	mv [../file.ext] [dest_direct] // move file.ext which is 1 lvl above to dest directory
-	mv [../file.ext] [.] // move file which is currently 1 lvl above (..) to the current directory (.)
-10. stat [filename_or_directory] // Gives all stats including modification, born, access time etc.
+	- ls -l [directory location] = Gives long list of that directory 
+
+4. pwd // print workig directory
+
+5. touch [file.extension] // Create a file
+	- touch -m // -m updates modification time
+	- touch -a // -a updates last access time
+
+6. cat [filename] // "Concatenate" - Joins multiple files & output as one cont. stream
+
+7. cp [/current_directory/filename] [/destination_directory/new_file_name] // Copy a file
+	- cp -r [/current_directory] [destination_directory] // copy a directory/folder | -r = recursive
+	- cp $(ls -t | head -5) [/destination_directory] // list items by time(newest first), & send this text stream directly to heads input, prints only first 5 lines from that stream, & cp copies that first 5 files to destination directory, ---will not work if file name has space
+
+8. mv [/current_directory_or_filename] [destination_directory_or_new_file_name] = move a file/folder, recursive is not required
+        - mv [/current_directory_location_or_filename] [destination_directory_or_filename] = rename a file
+	- mv *.[extension] [] // will move every file with that extension to the destination directory
+	- mv [file.ext] .. // Moves target file 1 level above
+	- mv [../file.ext] [dest_direct] // move file.ext which is 1 lvl above to dest directory
+	- mv [../file.ext] [.] // move file which is currently 1 lvl above (..) to the current directory (.)
+
+9. stat [filename_or_directory] // Gives all stats including modification, born, access time etc.
 
 >> drwxrwxr-x // d= directory | rwx=owner has read, write and execute permission | rwx = Group has read, write and execute permission | r-x = everyone has read, execute permission, but no write permission
 >> -rw-rw-r-- // - = file | rw-=owner has read, write but no execute permission | rw- = Group has read, write but no execute permission | r-- = everyone has read permission, but no write or execute permission
  
-11. which [command name]  [command name]  // Returns the exact file path of hte executable command/file
-	which -a  [command name] [command name]// Locates all matching paths, not just the first one
-12. diff [filename] [filename] //Shows difference between first & second file
-	2c2 // row 2 < in the first file changed to > row2 of second file
-13. alias // Gives you all alias list
-	alias [alias_name] // Gives the alias details as output
-	unalias [alias_name] // Removes that particular alias for current session until u source .bashrc again
-14. source .bashrc // updating current session by resourcing bashrc, applicable if any changes made on .bashrc
-15. history // gives command list ran previously
-	history -c // Clears command history
-	ctrl+r // Searches in history
-	history [number] // Gives last "number" commands that was run
-16. !! // Repeats last command
+10. which [command name]  [command name]  // Returns the exact file path of hte executable command/file
+	- which -a  [command name] [command name]// Locates all matching paths, not just the first one
+
+11. diff [filename] [filename] //Shows difference between first & second file
+	// 2c2 // row 2 < in the first file changed to > row2 of second file
+
+12. alias // Gives you all alias list
+	- alias [alias_name] // Gives the alias details as output
+	- unalias [alias_name] // Removes that particular alias for current session until u source .bashrc again
+
+13. source .bashrc // updating current session by resourcing bashrc, applicable if any changes made on .bashrc
+
+14. history // gives command list ran previously
+	- history -c // Clears command history
+	- ctrl+r // Searches in history
+	- history [number] // Gives last "number" commands that was run
+
+15. !! // Repeats last command
 
 >> nano [script_name].sh
 >> #!/bin/bash // 1st line of a bash script to tell who is going to interpret this
 >> [commands...]
 >> ./[script_name].sh // runs the script
 
-17. chmod +x [file.ext] //giving execution permission to all
-	chmod -x [file.ext] // Removing execution permission for all
-	chmod u+x [file.ext] // user/owner gets execution permission
-	chmod a+x [file.ext] // all (a) gets execution permission
+16. chmod +x [file.ext] //giving execution permission to all
+	- chmod -x [file.ext] // Removing execution permission for all
+	- chmod u+x [file.ext] // user/owner gets execution permission
+	- chmod a+x [file.ext] // all (a) gets execution permission
 	// similary "g+x" for group, "o+x" for others
-18. free // gives you details of RAM used and availability
-	free -m // gives RAM details in Megabytes
-19. df // gives disk free details
-	df -m // gives sizes in mega bytes format
-	df -h // gives sizes in human readable format
-	df -i // gives inodes details - inodes are file/directory metadata slots - each file/folder has one slot/info card (eq. 256 bytes), pre-reserved record in filesystem index = one inode
-20. htop // installed htop - gives cpu, ram, running task etc  details 
-	Task: 150, 868 thr, 183 kthr; 2 running	 // 2 running = 2 threads out 12 threads(if it is a 12 threads processor)
+
+17. free // gives you details of RAM used and availability
+	- free -m // gives RAM details in Megabytes
+
+18. df // gives disk free details
+	- df -m // gives sizes in mega bytes format
+	- df -h // gives sizes in human readable format
+	- df -i // gives inodes details - inodes are file/directory metadata slots - each file/folder has one slot/info card (eq. 256 bytes), pre-reserved record in filesystem index = one inode
+
+19. htop // installed htop - gives cpu, ram, running task etc  details 
+	> Task: 150, 868 thr, 183 kthr; 2 running	 
+	// 2 running = 2 threads out 12 threads(if it is a 12 threads processor)
 	// 150 total task loaded in memory (148/149 not running, mostly sleeping); 868 user-space threads & 183 kernel threads exists, 2 thread active executing instructions(either 2 task or 2 threads of 1 task)
 
->> Added github CLI
-gh auth login
-- git init -b main // Initializes local Git repository and sets initial branch to main
-- git add .
-- git commit -m ".."
-- gh repo create --source=. --public --push // creates a repository on GitHub,  "--source=." current folder as local repo source and sets the local folder name as default folder name unless specified
-gh auth status // Shows authentication status/details
-git remote -v // gives fetch and push url of remote git
-git status // shows current status of the repo and if any changes happened
-git diff -- [filename] // Gives difference between last commit and made changes afterwards
+>> Added "GitHub" CLI, to login use  "gh auth login"
+	- git init -b main // Initializes local Git repository and sets initial branch to main
+	- git add .
+	- git commit -m ".."
+	- gh repo create --source=. --public --push // creates a repository on GitHub,  "--source=." current folder as local repo source and sets the local folder name as default folder name unless specified
+	- gh auth status // Shows authentication status/details
+	- git remote -v // gives fetch and push url of remote git
+	- git status // shows current status of the repo and if any changes happened
+	- git diff -- [filename] // Gives difference between last commit and made changes afterwards
 	// line starting with "-" what was in HEAD(HEAD is the commit we are currently working on), and line starting with "+" shows our current edits(changes made later)
+	- git diff HEAD -- [filename] // Shows changes after last commit regardless of wheather we ran "git add ." or not
 
 21. uptime // gives current time, uptime, logged-in user, load average(average runnable + I/O waiting demand over the last 1, 5, and 15 minutes)
 	12:09:59 up  2:26, 1 user, load average: 0.08, 0.17, 0.26 
 	// on a 12-thread cpu, 0.08 means total demand averaged ~8% of a one threads capacity, in the last minute, system is nearly idle
 	// a value of 12 will mean full 12-thread capacity is utilized, over 12 means tasks are queuing up (CPU/I-O is is overloaded)
+
 22. rm [filename] // deletes files permanently
-	rm -r [folder_name] // Deletes folder permanently
-	rm $(ls -t | head -5) // Deletes the newest 5 files permenently
+	- rm -r [folder_name] // Deletes folder permanently
+	- rm $(ls -t | head -5) // Deletes the newest 5 files permenently
+
 23. apt search [what_u_want_to_search] // Searches file to the repositories if available
+
 24. systemctl status [service_name] // Shows status of the service, is it enabled, and is it enabled by default when you power on the computer, and the active status, wheather is it currenly actively running or not
-	sudo systemctl disable [service_name] // To disable it on the next session after rebooting the computer, not on the current session
-	sudo systemctl stop [service_name] // To stop it, and the active status will be inactive/dead, it will stop running on the current session.
-	sudo systemctl start [service_name] // Starts service on current session, and service becomes active instantly
-	sudo systemctl enable [service_name] // Enables it for the next session
-	sudo systemctl restart [service_name] // To restart a service
+	- sudo systemctl disable [service_name] // To disable it on the next session after rebooting the computer, not on the current session
+	- sudo systemctl stop [service_name] // To stop it, and the active status will be inactive/dead, it will stop running on the current session.
+	- sudo systemctl start [service_name] // Starts service on current session, and service becomes active instantly
+	- sudo systemctl enable [service_name] // Enables it for the next session
+	- sudo systemctl restart [service_name] // To restart a service
 
 > jpeg file rotation - loseless
-jpegtran -rotate 270 -copy none -outfile output.jpeg input.jpeg
+	- jpegtran -rotate 270 -copy none -outfile output.jpeg input.jpeg
 
 > README.md file
-- # // H1 Heading
-- ## // H2 Heading
-- ### // H3 Heading
-- **Bold Text**
-- *Italic Text*
-- [Link Text](https://....)
-- ![Image Text](Folder/..png)
-- - // Bullet List
+	- # // H1 Heading
+	- ## // H2 Heading
+	- ### // H3 Heading
+	- **Bold Text**
+	- *Italic Text*
+	- [Link Text](https://....)
+	- ![Image Text](Folder/..png)
+	- - // Bullet List
 
 > VIM shortcuts
-- i // for inserting text
-- esc // normal/read mode
-- :w + Enter // Write/Save file, normal mode
-- :wq + Enter// Write/Save and Quit, normal mode
-- :q! + Enter// Quit without saving, normal mode
-- u // undo last change, normal mode
-- dd // delete current line, normal mode
-- ctrl + shift + c // Copy, mouse select, normal/insert mode
-- ctrl + shift + v // Paste, mouse select, normal/insert mode
+	- i // for inserting text
+	- esc // normal/read mode
+	- :w + Enter // Write/Save file, normal mode
+	- :wq + Enter// Write/Save and Quit, normal mode
+	- :q! + Enter// Quit without saving, normal mode
+	- u // undo last change, normal mode
+	- dd // delete current line, normal mode
+	- ctrl + shift + c // Copy, mouse select, normal/insert mode
+	- ctrl + shift + v // Paste, mouse select, normal/insert mode
 
 25. cat /var/log/syslog // Gives the entire content of the systems main activity log
-	tail -f /var/log/syslog // To watch live system logs
+	- tail -f /var/log/syslog // To watch live system logs
 
 > cron = chronos = time
-	crontab = timetable // Cron table, lists the schedule and the command used to manage it
-	cronjob = a specific schedule inside crontab
+	// crontab = timetable // Cron table, lists the schedules and the commands used to manage it
+	// cronjob = a specific schedule inside crontab
 
-Crontab uses 5 time fields followed by a command:
-- minute hour day-of-month month day-of-week command
-- m h dom mon dow command
-- 0 11 * * */home/user-name/script.sh  // runs every day of week and month at 11 AM
+	Crontab uses 5 time fields followed by a command:
+	// minute hour day-of-month month day-of-week command
+	// m h dom mon dow command
+	// 0 11 * * */home/user-name/script.sh  // runs every day of week and month at 11 AM
 
-- crontab -l //lists currently saved cron jobs
-- crontab -e //Lets user edit crontab
+	- crontab -l //lists currently saved cron jobs
+	- crontab -e //Lets user edit crontab
 	//make edits propoerly
 	//Successfull crontab edit and save will give: "crontab: installing new crontab" output
 	//Syntax error/failed crontab edit will show: "... bad command ... Do you want to retry the same edit?(y/n)"
 	//Press enter after each cronjob command so that cron does not inore final line of a crontab, if that does not end with blank newline
 	//Don't forget to make the file executable, script starts with #!/bin/bash
-- journalctl -u cron // to see the cron service(cron.service) logs
+
+> journalctl -u cron // to see the cron service(cron.service) logs
 	// -u cron = --unit=cron, tells journalctl to show logs only from cron
-- journalctl -u cron -n 20 // -n 20 = --lines=20, it shows last 20 logs
-- journalctl -u cron --since "23:25" //logs the cron logs that happened after 23:25
+	- journalctl -u cron -n 20 // -n 20 = --lines=20, it shows last 20 logs
+	- journalctl -u cron --since "23:25" //logs the cron logs that happened after 23:25
 
 26. systemd // The first program that Linux Kernel starts after hardware check
 	// it launces daemons like cron, NetworkManager..
@@ -137,10 +159,26 @@ Crontab uses 5 time fields followed by a command:
 	// organizes everything in units, e.g. daemon cron.service  is organized as unit, that's why journalctl uses unit, journalctl -u cron = --unit=cron
 	// collects logs such journald, which can be read with journalctl
 	// it is managed with "systemctl", ex: systemctl status cron
-27. dmesg // diagonstic/display message - it starts logging after linux kernel is loaded into RAM(after UEFI and GRUB) and kernel starts running, it reads kernel's ring buffer(a fixed allocated space in RAM) where kernel writes hardware events from the first second of Linux Kernel boot
-	// shows hardware and driver activity, ex: CPU detection, RAM check, USB drivers plug-in/disconnect errors.. once kernel finishes setting up hardware and root filesystem it launches systemd[1], here 1 is PID(Process ID) 1, so dmesg logs from the beginning of kernel before systemd starts
+
+27. dmesg // diagonstic/display message - it starts logging after linux kernel is loaded into RAM(after UEFI and GRUB) and kernel starts running, it 
+	reads kernel's ring buffer(a fixed allocated space in RAM) where kernel writes hardware events from the first second of Linux Kernel boot
+	// shows hardware and driver activity, ex: CPU detection, RAM check, USB drivers plug-in/disconnect errors.. once kernel finishes setting up hardware and root filesystem it launches 
+	systemd[1], here 1 is PID(Process ID) 1, so dmesg logs from the beginning of kernel before systemd starts
 	// since it lives in memory, it captures early boot events before syslog/journald is even mounted
 	// once the ring buffer is full, new kernel msg replace older one(overwrite)
-	sudo dmesg -T // logs human readable timestamps
-	sudo dmesg -w // watch new harware events live 
+	- sudo dmesg -T // logs human readable timestamps
+	- sudo dmesg -w // watch new harware events live  // very helpful
 	
+- PID = Process ID // NetworkManager[842] - here 842 is the process ID
+
+> daemon // A programm that quietly runs in the background without a window or direct user input, it handles system task/incoming requests
+	// daemon names mostly end with letter "d" .
+
+	Some examples of Daemons are listed below:
+	// sshd
+	// systemd
+	// crond/cron
+	// cupsd
+	// dockerd
+	// bluetoothd
+
