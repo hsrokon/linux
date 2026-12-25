@@ -74,7 +74,7 @@
 	// 2 running = 2 threads out 12 threads(if it is a 12 threads processor)
 	// 150 total task loaded in memory (148/149 not running, mostly sleeping); 868 user-space threads & 183 kernel threads exists, 2 thread active executing instructions(either 2 task or 2 threads of 1 task)
 
->> Added "GitHub" CLI, to login use  "gh auth login"
+>> Git/GitHub - to login use  "gh auth login"
 	- git init -b main // Initializes local Git repository and sets initial branch to main
 	- git add .
 	- git commit -m ".."
@@ -172,13 +172,15 @@
 - PID = Process ID // NetworkManager[842] - here 842 is the process ID
 
 > daemon // A programm that quietly runs in the background without a window or direct user input, it handles system task/incoming requests
+	// daemons are started and managed by systemd which itselft is a daemon!!
 	// daemon names mostly end with letter "d" .
+	// daemons sends its status and error message to system logs
 
 	Some examples of Daemons are listed below:
 	// sshd
-	// systemd
-	// crond/cron
-	// cupsd
-	// dockerd
-	// bluetoothd
+	// systemd - the main system manager that starts and wathes other daemons when computer boots
+	// crond/cron - wakes up every minute to run scheduled jobs
+	// cupsd - handles print jobs sent to local/network printers
+	// dockerd - manages docker container in the bg
+	// bluetoothd - handles bluetooth pairing and connected devices
 
