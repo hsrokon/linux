@@ -152,16 +152,14 @@
 
 	- journalctl -u cron // to see the cron service(cron.service) logs
 	// -u cron = --unit=cron, tells journalctl to show logs only from cron
-	- journalctl -u cron -n 20 // -n 20 = --lines=20, it shows last 20 logs
-	- journalctl -u cron --since "23:25" //logs the cron logs that happened after 23:25
-	- journalctl -u cron -f // To watch cron logs/event live
+	// For more details on how to see the cron logs follow "journalctl" section
 
 26. systemd // The first program that Linux Kernel starts after hardware check | systemd[1] // it's process id is 1
 	// it launces daemons like cron, NetworkManager..
 	// if a daemon crashes, it can restart it
 	// organizes everything in "units", e.g. daemon cron.service  is organized as unit, that's why journalctl uses unit, journalctl -u cron = --unit=cron
 	// collects logs such journald, which can be read with journalctl
-	// it is managed with "systemctl"
+	 // Prints last 4 lines of the file and follows it for any updat // Prints last 4 lines of the file and follows it for any updat // Prints last 4 lines of the file and follows it for any updateee// it is managed with "systemctl"
 
 	- systemctl status cron // to watch current status of cron.service
 	- systemctl list-units // lists units currently in memory with unit name, sub status, and brief description of units
@@ -192,3 +190,25 @@
 	// bluetoothd - handles bluetooth pairing and connected devices
 	
 	- systemctl list-unts --type=service --state=running // lists all active background services and daemons 
+
+28. head [filename] // by default shows the first 10 lines of a file
+
+	- head -20 [filename] // will show first 20 lines
+	- ls | head // will show by default the first 10 files/directories listed
+	- ls | head -4 // will show first 4 files/directories listed
+
+29. tail [filename] // by default shows the last 10 lines of a file
+	- tail -20 [filename] // will show last 20 lines
+	- ls | tail // will show by default the last 10 files/directories listed
+	- ls | tail -4 // will show last 4 files/directories listed
+	- tail -f [filename] // Prints the last 10 lines and logs live status(follows) of that file
+	- tail -4f [filename] // Prints last 4 lines of the file and follows it for any update	
+
+30. journalctl // prints log entries for systemd journal
+	- journalctl -u [service_name] // prints logs related to that service unit
+	- journalctl -u cron // to see the cron service(cron.service) logs
+        // -u cron = --unit=cron, tells journalctl to show logs only from cron unit
+        - journalctl -u cron -n 20 // -n 20 = --lines=20, it shows last 20 logs
+        - journalctl -u cron --since "23:25" //logs the cron logs that happened after 23:25
+        - journalctl -u cron -f // To watch cron logs/event live
+
