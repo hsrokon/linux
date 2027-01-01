@@ -214,13 +214,16 @@
 	- journalctl -uf [service_name] // "-f" follows that specific unit/service and logs its live logs
 
 31. user & group management
-	- cat /etc/passwd //returns all local user accounts on the system, 1 per line, with 7 colon separated field
+	- cat /etc/passwd //returns all local user accounts on the system, 1 per line, with 7 colon separated fields
 	Ex:
 	root:x:0:0:root:/root:/bin/bash
 	daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
 	www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
 	mark:x:1001:1001:mark,,,:/home/mark:/bin/bash
 
-	1. login name / user name
-	2. Password placeholder	
+	1. user_name / user name
+	2. x // Password placeholder, points to the hashed password stored in /etc/shadow	
+	3. UID // user id, for root its 0, and UID<1000 referers to system users/ service accounts, and UID>=1000 are normal/regular users
+
+	-sudo cat /etc/shadow // returns all user passwords in encripted hash form (* or ! means password logging is disabled or locked)
 
